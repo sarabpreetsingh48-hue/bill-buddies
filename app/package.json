@@ -1,0 +1,14 @@
+{
+  "name": "bill-buddies",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Digital fundraising that fills the gaps in rescue pets' vet bills",
+  "license": "MIT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --max-old-space-size=160 --max-semi-space-size=2 --disable-warning=ExperimentalWarning src/server.js",
+    "seed": "node --disable-warning=ExperimentalWarning src/seed.js",
+    "fake-bills": "node --disable-warning=ExperimentalWarning tools/fake-bill-test.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\""
+  }
+}
