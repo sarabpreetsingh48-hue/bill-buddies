@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bill Buddies - sample screens</title>
+<style>
+  :root {
+    --page: #eef2ee; --card: #ffffff; --ink: #1d2b27; --soft: #56665f; --line: #cfd9d2;
+    --green: #1b6b57; --green-dark: #124c3e; --gold: #f0ab1f; --gold-soft: #fdf0d0; --red: #a93a28; --red-soft: #fae6e1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; line-height: 1.2; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+  h2 { font-size: 1.25rem; }
+  p { margin: 0; }
+  .sample { background: var(--gold); text-align: center; padding: 6px 16px; font-size: .9rem; }
+  header { background: var(--green-dark); color: #fff; }
+  .bar, main { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-top: 12px; padding-bottom: 12px; }
+  .brand { font: 700 1.3rem Georgia, serif; }
+  nav { display: flex; flex-wrap: wrap; gap: 4px; }
+  nav button { background: none; border: 0; color: #d9e8e2; font: inherit; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+  nav button:hover { background: rgba(255,255,255,.12); }
+  nav button[aria-current="page"] { background: #fff; color: var(--green-dark); font-weight: 600; }
+  main { padding-top: 32px; padding-bottom: 64px; }
+  .intro { max-width: 62ch; color: var(--soft); margin: 10px 0 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .slip { background: var(--card); border: 1px solid var(--line); border-radius: 10px; display: flex; flex-direction: column; position: relative; }
+  .slip .top { display: flex; gap: 14px; align-items: center; padding: 18px 18px 14px; }
+  .face { font-size: 2.3rem; width: 64px; height: 64px; flex: none; display: grid; place-items: center; background: var(--page); border-radius: 50%; }
+  .soft { color: var(--soft); font-size: .92rem; }
+  .bill { border-top: 2px dashed var(--line); padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .money { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .meter { height: 8px; background: var(--page); border-radius: 4px; overflow: hidden; }
+  .meter i { display: block; height: 100%; background: var(--green); }
+  .tag { align-self: flex-start; font-size: .85rem; padding: 3px 10px; border-radius: 6px; background: var(--page); }
+  .tag.pot { background: var(--gold-soft); }
+  .tag.hold { background: var(--red-soft); color: var(--red); }
+  .late { color: var(--red); font-weight: 600; }
+  .stamp { position: absolute; right: 16px; top: 18px; border: 3px solid var(--green); color: var(--green); font-weight: 800; letter-spacing: .08em; padding: 2px 10px; border-radius: 6px; transform: rotate(-9deg); background: #fff; }
+  .btn { background: var(--green); color: #fff; border: 0; border-radius: 8px; font: 600 1rem "Segoe UI", system-ui, sans-serif; padding: 11px 18px; cursor: pointer; }
+  .btn:hover { background: var(--green-dark); }
+  .btn.plain { background: #fff; color: var(--green-dark); border: 1px solid var(--green); }
+  .btn.plain:hover { background: var(--page); }
+  .btn:disabled { background: var(--line); color: var(--soft); cursor: default; }
+  .slip .btn { margin-top: auto; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+  form.panel { max-width: 620px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { display: grid; gap: 5px; font-weight: 600; font-size: .95rem; min-width: 0; }
+  .wide { grid-column: 1 / -1; }
+  input, select { font: inherit; padding: 10px; border: 1px solid #93a39b; border-radius: 6px; background: #fff; color: var(--ink); width: 100%; min-width: 0; }
+  .choices { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0; }
+  .choices button { flex: 1 1 120px; background: #fff; border: 2px solid var(--line); border-radius: 10px; padding: 16px; font: 700 1.35rem Georgia, serif; color: var(--ink); cursor: pointer; }
+  .choices button[aria-pressed="true"] { border-color: var(--green); background: #e5f1ec; }
+  .choices small { display: block; font: 400 .85rem "Segoe UI", sans-serif; color: var(--soft); }
+  .potline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+  .big { font: 700 2.2rem Georgia, serif; font-variant-numeric: tabular-nums; }
+  ol.queue { list-style: none; margin: 0; padding: 0; }
+  .queue li { display: grid; grid-template-columns: 32px 1fr auto; gap: 4px 12px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .queue .why { grid-column: 2 / -1; }
+  .n { font-weight: 700; color: var(--soft); }
+  .yes { color: var(--green); font-weight: 600; } .no { color: var(--soft); }
+  .match { background: var(--gold-soft); border-radius: 8px; padding: 14px 16px; margin: 0 0 18px; display: grid; gap: 8px; }
+  .match .meter { background: #fff; }
+  .thanks .match { margin: 16px 0; }
+  .decide { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+  .stack { display: grid; gap: 24px; }
+  .thanks { max-width: 620px; }
+  .thanks ul { padding-left: 20px; margin: 12px 0 20px; }
+  @media (max-width: 560px) { form.panel { grid-template-columns: 1fr; } .panel { padding: 18px; } }
+</style>
+</head>
+<body>
+<div class="sample">Sample only. Every pet, bill and payment here is made up.</div>
+<header><div class="bar">
+  <div class="brand">Bill Buddies</div>
+  <nav id="nav" aria-label="Screens"></nav>
+</div></header>
+<main id="main" tabindex="-1" style="outline:0"></main>
+
+<script>
+// ---------- Made-up data ----------
+// chance = guess of how likely the pet is to wait more than 100 days for a home (0 to 1).
+// These are placeholders. The model tested on Kaggle will supply the real numbers later.
+let pets = [
+  { name: 'Tiger', kind: 'Cat', age: '4 years',  bill: 'Tooth treatment', amount: 180, paid: 0,  due: 3,  chance: 0.48, clinic: 'Sunrise Vet',    no: 'SR-311',  hold: [] },
+  { name: 'Milo',  kind: 'Cat', age: '8 months', bill: 'Vaccination',     amount: 80,  paid: 0,  due: 5,  chance: 0.30, clinic: 'Green Lane Vet', no: 'GL-1042', hold: [] },
+  { name: 'Coco',  kind: 'Dog', age: '4 months', bill: 'Vaccination',     amount: 90,  paid: 50, due: 7,  chance: 0.12, clinic: 'Harbour Vet',    no: 'HV-77',   hold: [] },
+  { name: 'Bruno', kind: 'Dog', age: '6 years',  bill: 'Skin treatment',  amount: 220, paid: 0,  due: 9,  chance: 0.61, clinic: 'Sunrise Vet',    no: 'SR-298',  hold: [] },
+  { name: 'Luna',  kind: 'Cat', age: '3 months', bill: 'Deworming',       amount: 45,  paid: 20, due: 12, chance: 0.08, clinic: 'Harbour Vet',    no: 'HV-81',   hold: [] },
+  { name: 'Rani',  kind: 'Dog', age: '3 years',  bill: 'Sterilisation',   amount: 150, paid: 0,  due: 15, chance: 0.33, clinic: 'Green Lane Vet', no: 'GL-1050', hold: [] },
+  { name: 'Oscar', kind: 'Dog', age: '2 years',  bill: 'Vaccination',     amount: 400, paid: 0,  due: 4,  chance: 0.35, clinic: 'Harbour Vet',    no: 'HV-90',
+    hold: ['RM400 is far above the usual RM80 for vaccination'] }
+];
+let pot = 360, supporters = 18, myPledge = 0, chosen = 10, clearedByPot = [], notice = '';
+
+const CARE_FROM = 0.4;   // from this chance of a long wait, the pet gets extra care (stand-in value)
+const EXTRA_CARE = 0.5;  // extra care: the pet queues as if only half its gap were missing
+
+// ---------- Sponsor matching ----------
+// The sponsor adds RM1 for every RM1 of monthly giving, until its limit for the month is used up.
+const sponsor = { name: 'Happy Paws Pet Shop', limit: 200, used: 180 };
+let supporterMoney = 180, myGiven = 0, myMatch = 0;
+const matchLeft = () => sponsor.limit - sponsor.used;
+const extraNow = amount => Math.max(0, amount - myGiven); // a lower amount only starts next month
+
+// ---------- Cheat checks ----------
+const USUAL = { 'Vaccination': 80, 'Deworming': 45, 'Sterilisation': 150, 'Skin treatment': 200, 'Tooth treatment': 180, 'Surgery': 400 }; // made up
+const CLINICS = ['Sunrise Vet', 'Green Lane Vet', 'Harbour Vet'];
+const OTHER = 'Another clinic';
+const TIMES_USUAL = 2.5;    // more than this many times the usual price is held
+const CHECK_ABOVE = 500;    // any bill above this is held
+const OPEN_BILL_LIMIT = 2;  // a new rescuer can have this many open bills before the next is held
+const GIFTS_A_MINUTE = 5;   // slows down automatic clicking
+const billKey = (clinic, no) => clinic + '|' + no.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const seenBills = new Map(pets.map(p => [billKey(p.clinic, p.no), p.name])); // rejected bills stay in this list too
+let giftTimes = [];
+
+// Returns a reason to refuse the bill outright, plus reasons to hold it for a person.
+function checkBill(p) {
+  if (!/[a-z0-9]/i.test(p.no)) return { refuse: 'Please enter the bill number printed on the bill.', hold: [] };
+  if (p.clinic !== OTHER && seenBills.has(billKey(p.clinic, p.no)))
+    return { refuse: `This bill was already added for ${seenBills.get(billKey(p.clinic, p.no))}. The same bill can't be added twice.`, hold: [] };
+  const hold = [];
+  if (p.amount > CHECK_ABOVE) hold.push(`${rm(p.amount)} is above ${rm(CHECK_ABOVE)}`);
+  if (p.amount > TIMES_USUAL * USUAL[p.bill]) hold.push(`${rm(p.amount)} is far above the usual ${rm(USUAL[p.bill])} for ${p.bill.toLowerCase()}`);
+  if (p.clinic === OTHER) hold.push('This clinic is not on our list yet');
+  if (pets.some(q => q.name.toLowerCase() === p.name.toLowerCase() && q.bill === p.bill && q.amount === p.amount))
+    hold.push('Same pet name, treatment and amount as another bill');
+  if (pets.filter(q => q.mine && !isPaid(q)).length >= OPEN_BILL_LIMIT) hold.push(`New rescuer with ${OPEN_BILL_LIMIT} or more open bills`);
+  return { refuse: '', hold };
+}
+
+const screens = [['home', 'Pets'], ['add', 'Add a bill'], ['pledge', 'Give monthly'], ['pot', 'The pot'], ['thanks', 'Thank you'], ['checks', 'Checks']];
+const main = document.getElementById('main'), nav = document.getElementById('nav');
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const rm = n => 'RM' + n;
+const left = p => p.amount - p.paid;
+const isPaid = p => left(p) <= 0;
+const onHold = p => p.hold.length > 0;
+const face = p => p.kind === 'Dog' ? '🐶' : '🐱';
+const days = n => n === 0 ? 'today' : n === 1 ? 'in 1 day' : 'in ' + n + ' days';
+
+// ---------- Which gaps does the pot fill first? ----------
+// Direct gifts come first. The pot adds only what is missing, smallest gap first.
+const extraCare = p => p.chance >= CARE_FROM;
+const queueSize = p => left(p) * (extraCare(p) ? EXTRA_CARE : 1);
+function plan() {
+  let money = pot;
+  return pets.filter(p => !isPaid(p) && !onHold(p))
+    .sort((a, b) => queueSize(a) - queueSize(b) || a.due - b.due)
+    .map(p => { const pays = left(p) <= money; if (pays) money -= left(p); return { p, pays }; });
+}
+function why(p) {
+  return `${p.paid ? `${rm(p.paid)} of ${rm(p.amount)} already given directly` : 'No direct gifts yet'}. Due ${days(p.due)}.`
+    + (extraCare(p) ? ' Likely to wait long for a home, so it moves up the queue.' : '');
+}
+
+// ---------- Screens ----------
+const view = {
+  home() {
+    return `<h1>Pets with a vet bill to pay</h1>
+      <p class="intro">Give directly to a pet you like. If gifts don't cover the whole bill, the monthly pot can add what is missing.</p>
+      <div class="grid">${pets.map((p, i) => `
+        <article class="slip">
+          ${isPaid(p) ? '<span class="stamp">PAID</span>' : ''}
+          <div class="top"><div class="face" aria-hidden="true">${face(p)}</div>
+            <div><h2>${esc(p.name)}</h2><p class="soft">${esc(p.kind)}, ${esc(p.age)}</p></div></div>
+          <div class="bill">
+            <div class="row"><span>${esc(p.bill)}</span><span class="money">${rm(p.amount)}</span></div>
+            <div class="meter"><i style="width:${Math.min(100, 100 * p.paid / p.amount)}%"></i></div>
+            <div class="row soft"><span>${isPaid(p) ? 'Nothing left to pay' : rm(left(p)) + ' left'}</span>
+              ${isPaid(p) ? '' : `<span class="${p.due <= 5 ? 'late' : ''}">Due ${days(p.due)}</span>`}</div>
+            ${isPaid(p) ? '' : onHold(p) ? '<span class="tag hold">Being checked, can\'t receive money yet</span>'
+              : `${extraCare(p) ? '<span class="tag pot">Gets extra care from the pot</span>' : ''}<button class="btn" data-gift="${i}">Give RM10 to ${esc(p.name)}</button>`}
+          </div>
+        </article>`).join('')}</div>`;
+  },
+  add() {
+    return `<h1>Add a pet and its bill</h1>
+      <p class="intro">This page is for rescuers. In the real site you would also upload a photo of the pet and of the bill.</p>
+      <form class="panel" id="addForm">
+        <label>Pet's name<input name="name" required maxlength="30"></label>
+        <label>Dog or cat<select name="kind"><option>Dog</option><option>Cat</option></select></label>
+        <label>Age in months<input name="months" type="number" min="1" max="300" required></label>
+        <label>What is the bill for?<select name="bill"><option>Vaccination</option><option>Deworming</option><option>Sterilisation</option><option>Skin treatment</option><option>Surgery</option></select></label>
+        <label>Bill amount (RM)<input name="amount" type="number" min="1" max="20000" step="1" required></label>
+        <label>Days until it is due<input name="due" type="number" min="0" max="90" required></label>
+        <label>Clinic<select name="clinic">${[...CLINICS, OTHER].map(c => `<option>${c}</option>`).join('')}</select></label>
+        <label>Bill number<input name="no" required maxlength="30"></label>
+        <p class="wide soft">Money goes straight to the clinic, never to the person who adds the bill. To see a duplicate refused, choose Green Lane Vet and type GL-1042.</p>
+        <p class="wide late" id="formError" role="alert" hidden></p>
+        <div class="wide"><button class="btn">Add this bill</button></div>
+      </form>`;
+  },
+  pledge() {
+    const extra = extraNow(chosen), match = Math.min(extra, matchLeft());
+    return `<h1>Give a little every month</h1>
+      <p class="intro">Your money joins the pot. When direct gifts don't cover a vet bill, the pot adds what is missing.</p>
+      <div class="panel" style="max-width:620px">
+        <h2>How much each month?</h2>
+        <div class="choices">${[[5, 'a snack'], [10, 'a coffee'], [25, 'a lunch']].map(([n, t]) =>
+          `<button data-choose="${n}" aria-pressed="${chosen === n}">${rm(n)}<small>about ${t}</small></button>`).join('')}</div>
+        <div class="match"><strong>${match ? `${sponsor.name} adds ${rm(match)}, so the pot gets ${rm(extra + match)}` : matchLeft() ? `${sponsor.name} matches monthly gifts` : `${sponsor.name} has reached its limit this month`}</strong>
+          <div class="meter"><i style="width:${100 * sponsor.used / sponsor.limit}%"></i></div>
+          <span class="soft">${rm(sponsor.used)} of its ${rm(sponsor.limit)} monthly limit used. It adds RM1 for each RM1 given.</span></div>
+        <button class="btn" data-pledge ${chosen === myPledge ? 'disabled' : ''}>${chosen === myPledge ? `You give ${rm(chosen)} a month` : `${myPledge ? 'Change to' : 'Give'} ${rm(chosen)} a month`}</button>
+        <p class="soft" style="margin-top:12px">Pretend payment. No card is needed and no money moves.</p>
+      </div>`;
+  },
+  pot() {
+    const list = plan(), n = list.filter(x => x.pays).length, held = pets.filter(onHold).length;
+    return `<h1>Which gaps the pot fills first</h1>
+      <p class="intro">Direct gifts come first. The pot adds only what is missing, smallest gap first, so the same money clears more bills. Pets likely to wait long for a home move up the queue.</p>
+      <div class="stack"><section class="panel">
+        <div class="potline"><div><div class="big">${rm(pot)}</div><p class="soft">in the pot now</p>
+          <p class="soft">Given this month: ${rm(supporterMoney)} from ${supporters} supporters, ${rm(sponsor.used)} from ${sponsor.name}</p></div>
+          <button class="btn" data-pay ${n ? '' : 'disabled'}>${n ? `Fill ${n} gap${n > 1 ? 's' : ''} now` : 'Nothing to fill right now'}</button></div>
+        <p class="soft" style="margin-bottom:16px">In the real site this happens by itself on each bill's due date, after gifts have had time to come in.</p>
+        <ol class="queue">${list.map((x, i) => `<li><span class="n">${i + 1}</span>
+          <span><strong>${esc(x.p.name)}</strong>, ${esc(x.p.bill.toLowerCase())}</span><span class="money">${rm(left(x.p))} missing</span>
+          <span class="why soft">${why(x.p)} Paid to ${esc(x.p.clinic)}. <span class="${x.pays ? 'yes' : 'no'}">${x.pays ? 'The pot can fill this.' : 'Not enough left in the pot this time.'}</span></span></li>`).join('')
+          || '<li><span></span><span>Every bill in the queue is paid.</span></li>'}</ol>
+      </section>
+      ${held ? `<section class="panel"><h2>${held} bill${held > 1 ? 's' : ''} being checked</h2><p class="soft" style="margin:8px 0 14px">The pot never pays a bill until its check is finished.</p><button class="btn plain" data-go="checks">See the checks</button></section>` : ''}
+      </div>`;
+  },
+  checks() {
+    const held = pets.filter(onHold);
+    return `<h1>Bills a person must check</h1>
+      <p class="intro">Only site staff would see this page. The computer holds anything unusual, and a person decides.</p>
+      <div class="stack"><section class="panel"><ol class="queue">${held.map(p => `<li><span aria-hidden="true">${face(p)}</span>
+          <span><strong>${esc(p.name)}</strong>, ${esc(p.bill.toLowerCase())}, ${esc(p.clinic)}, bill ${esc(p.no)}</span><span class="money">${rm(p.amount)}</span>
+          <span class="why"><span class="late">${p.hold.map(esc).join('. ')}.</span>
+            <span class="decide"><button class="btn" data-approve="${pets.indexOf(p)}">Approve</button><button class="btn plain" data-reject="${pets.indexOf(p)}">Reject</button></span></span></li>`).join('')
+        || '<li><span></span><span>Nothing is waiting to be checked.</span></li>'}</ol></section>
+      <section class="panel"><h2>What gets caught</h2><ul class="soft">
+        <li>The same bill added twice is refused.</li>
+        <li>A price above ${rm(CHECK_ABOVE)}, or more than ${TIMES_USUAL} times the usual, is held.</li>
+        <li>A clinic that is not on our list is held.</li>
+        <li>After ${OPEN_BILL_LIMIT} open bills, a new rescuer's next bill is held.</li>
+        <li>More than ${GIFTS_A_MINUTE} gifts in a minute are paused, to slow down automatic clicking.</li></ul></section></div>`;
+  },
+  thanks() {
+    const next = plan().filter(x => x.pays).map(x => x.p);
+    const names = a => a.map(p => `<li>${face(p)} ${esc(p.name)}'s ${esc(p.bill.toLowerCase())}: ${rm(p.topUp || left(p))} from the pot</li>`).join('');
+    if (!myPledge) return `<div class="panel thanks"><h1>Thank you page</h1><p class="intro">Supporters see this after they give. Choose a monthly amount to try it.</p><button class="btn" data-go="pledge">Give monthly</button></div>`;
+    return `<div class="panel thanks"><h1>Thank you for giving ${rm(myPledge)} a month</h1>
+      ${myMatch ? `<div class="match"><strong>${sponsor.name} added ${rm(myMatch)} because of you</strong></div>` : ''}
+      ${clearedByPot.length ? `<p class="intro" style="margin-bottom:0">You and ${supporters - 1} others helped clear these bills:</p><ul>${names(clearedByPot)}</ul>`
+        : next.length ? `<p class="intro" style="margin-bottom:0">Your money is in the pot. These bills are next:</p><ul>${names(next)}</ul>`
+        : '<p class="intro">Your money is in the pot and will help fill the next gap.</p>'}
+      <button class="btn plain" data-go="pot">See the pot</button></div>`;
+  }
+};
+
+let current = 'home';
+function show(id, moveFocus) {
+  current = id;
+  nav.innerHTML = screens.map(([k, t]) => `<button data-go="${k}" ${k === id ? 'aria-current="page"' : ''}>${t}</button>`).join('');
+  main.innerHTML = (notice ? `<p class="tag pot" role="status" style="margin-bottom:16px;display:inline-block">${notice}</p>` : '') + view[id]();
+  notice = '';
+  if (moveFocus) { main.focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.go) show(d.go, true);
+  else if (d.gift !== undefined) {
+    const now = Date.now(); giftTimes = giftTimes.filter(t => now - t < 60000);
+    if (giftTimes.length >= GIFTS_A_MINUTE) { notice = 'That was a lot of gifts very quickly. Please wait a minute and try again.'; return show('home'); }
+    giftTimes.push(now);
+    const p = pets[d.gift]; p.paid = Math.min(p.amount, p.paid + 10);
+    notice = isPaid(p) ? `${esc(p.name)}'s bill is fully paid.` : `RM10 given to ${esc(p.name)}.`; show('home');
+  }
+  else if (d.choose) { chosen = +d.choose; show('pledge'); }
+  else if ('pledge' in d) {
+    if (!myPledge) { supporters++; clearedByPot = []; } // only bills paid after you joined count as yours
+    const extra = extraNow(chosen), match = Math.min(extra, matchLeft());
+    if (chosen < myPledge) notice = `Your new amount of ${rm(chosen)} starts next month.`;
+    myGiven += extra; supporterMoney += extra; myMatch += match; sponsor.used += match;
+    pot += extra + match; myPledge = chosen; show('thanks', true);
+  }
+  else if (d.approve !== undefined) {
+    const p = pets[d.approve]; p.hold = [];
+    notice = `${esc(p.name)}'s bill is approved and can now receive money.`; show('checks');
+  }
+  else if (d.reject !== undefined) {
+    const [p] = pets.splice(d.reject, 1);
+    notice = `${esc(p.name)}'s bill is rejected and removed.`; show('checks');
+  }
+  else if ('pay' in d) {
+    const done = plan().filter(x => x.pays).map(x => x.p);
+    done.forEach(p => { p.topUp = left(p); pot -= p.topUp; p.paid = p.amount; });
+    clearedByPot.push(...done);
+    notice = `${done.length} gap${done.length > 1 ? 's' : ''} filled. ${done.length > 1 ? 'Those bills are' : 'That bill is'} fully paid.`; show('pot');
+  }
+});
+
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), m = +f.months;
+  const chance = m <= 6 ? 0.1 : m < 24 ? 0.3 : 0.5; // stand-in guess from age only, until the real model is connected
+  const p = { name: f.name.trim() || 'No name', kind: f.kind, age: m < 24 ? m + (m === 1 ? ' month' : ' months') : Math.floor(m / 12) + ' years',
+    bill: f.bill, amount: +f.amount, paid: 0, due: +f.due, chance,
+    clinic: f.clinic, no: f.no.trim(), hold: [], mine: true };
+  const result = checkBill(p), box = document.getElementById('formError');
+  if (result.refuse) { box.textContent = result.refuse; box.hidden = false; return; }
+  p.hold = result.hold;
+  seenBills.set(billKey(p.clinic, p.no), p.name);
+  pets.unshift(p);
+  notice = `${esc(p.name)}'s bill was added.` + (onHold(p) ? ' A person will check it first.' : ''); show('home', true);
+});
+
+show('home');
+</script>
+</body>
+</html>
